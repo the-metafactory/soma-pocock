@@ -57,3 +57,18 @@ jobs:
       - run: bun scripts/check-pack.ts
         env:
           CHECK_PACK_UPSTREAM: "1"
+
+      # The members ship upstream's text unchanged; their skill-contract
+      # violations are held in a shrink-only baseline. Pinned to a soma main
+      # commit that has `soma skill check --baseline`.
+      - uses: actions/checkout@v4
+        with:
+          repository: the-metafactory/soma
+          ref: b2329290db585e528e0ddab03dd404bf14e9350f
+          path: .soma
+
+      - name: Install soma
+        run: cd .soma && bun install --frozen-lockfile
+
+      - name: Skill contract
+        run: bun .soma/src/cli.ts skill check "$GITHUB_WORKSPACE/skills" --baseline scripts/skill-check/baseline.json --check

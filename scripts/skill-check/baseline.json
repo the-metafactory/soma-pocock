@@ -1,0 +1,43 @@
+{
+  "implement-spec": {
+    "method-section": 1,
+    "missing-ideal-result": 1
+  },
+  "prototype": {
+    "method-section": 2,
+    "missing-ideal-result": 1
+  },
+  "retro": {
+    "method-section": 1,
+    "missing-ideal-result": 1
+  },
+  "setup-matt-pocock-skills": {
+    "method-section": 1,
+    "missing-ideal-result": 1
+  },
+  "setup-ts-deep-modules": {
+    "method-section": 1,
+    "missing-ideal-result": 1
+  },
+  "teach": {
+    "missing-ideal-result": 1
+  },
+  "to-questionnaire": {
+    "missing-ideal-result": 1
+  },
+  "to-spec": {
+    "method-section": 1,
+    "missing-ideal-result": 1
+  },
+  "to-tickets": {
+    "method-section": 1,
+    "missing-ideal-result": 1
+  },
+  "wait-what": {
+    "missing-ideal-result": 1
+  },
+  "wizard": {
+    "method-section": 1,
+    "missing-ideal-result": 1
+  }
+}

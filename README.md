@@ -41,26 +41,14 @@ adaptation, and each one is listed under "Adaptations" in the member's port note
 - [to-tickets](skills/to-tickets/references/port.md) requires a live probe per slice.
 - [setup-ts-deep-modules](skills/setup-ts-deep-modules/references/port.md) also recognises `bun.lock`.
 
-## Skill lint: pending
+## Skill lint: baselined
 
-`soma skill check` currently reports, for every member, `missing-ideal-result`.
-Eight members also report `method-section` (a `Steps` or `Process` section that
-prescribes method outside a Route notes section): implement-spec, prototype, retro,
-setup-matt-pocock-skills, setup-ts-deep-modules, to-spec, to-tickets and wizard.
-The pack ships upstream's text unchanged here; writing each `Ideal result` section
-and reshaping the method sections is the next grilling round's work.
-
-## Checks
-
-```sh
-bun test                       # pack and check-pack tests
-bun scripts/check-pack.ts      # manifests, SKILL.md frontmatter, port notes, arc validate
-CHECK_PACK_UPSTREAM=1 CHECK_PACK_UPSTREAM_REPO=<clone of mattpocock/skills> bun scripts/check-pack.ts
-```
-
-The last form also checks that each pin resolves at its commit and is the kind its
-trailing `/` says. `arc` must be on `PATH`.
-
-## License
-
-MIT. See [NOTICE.md](NOTICE.md) for Matt Pocock's copyright and the upstream licence text.
+The members ship upstream's text unchanged, so `soma skill check` reports
+`missing-ideal-result` for every member and `method-section` for eight of them
+(implement-spec, prototype, retro, setup-matt-pocock-skills, setup-ts-deep-modules,
+to-spec, to-tickets and wizard). The principal decided to keep upstream verbatim and
+hold these counts in `scripts/skill-check/baseline.json` instead of rewriting the
+skills. CI runs `soma skill check skills --baseline scripts/skill-check/baseline.json --check`,
+which fails on a new violation and on a fixed one that was not removed from the
+baseline, so the baseline can only shrink. A member gets an `Ideal result` section,
+with an ablation, once it is in regular use.
