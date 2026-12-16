@@ -72,3 +72,17 @@ jobs:
 
       - name: Skill contract
         run: bun .soma/src/cli.ts skill check "$GITHUB_WORKSPACE/skills" --baseline scripts/skill-check/baseline.json --check
+
+      # --write-baseline refuses when a count grew against the file it is given,
+      # so pointing it at the base branch's baseline catches a PR that raises a
+      # count in the same commit as the violation. It writes only to a temp copy.
+      - name: Skill baseline only shrinks
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch -q --depth=1 origin "$GITHUB_BASE_REF"
+          base="$RUNNER_TEMP/base-baseline.json"
+          if git show "FETCH_HEAD:scripts/skill-check/baseline.json" > "$base" 2>/dev/null; then
+            bun .soma/src/cli.ts skill check "$GITHUB_WORKSPACE/skills" --baseline "$base" --write-baseline
+          else
+            echo "The base branch has no baseline yet; this PR adopts it."
+          fi

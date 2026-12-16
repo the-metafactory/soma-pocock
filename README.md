@@ -50,5 +50,21 @@ to-spec, to-tickets and wizard). The principal decided to keep upstream verbatim
 hold these counts in `scripts/skill-check/baseline.json` instead of rewriting the
 skills. CI runs `soma skill check skills --baseline scripts/skill-check/baseline.json --check`,
 which fails on a new violation and on a fixed one that was not removed from the
-baseline, so the baseline can only shrink. A member gets an `Ideal result` section,
+baseline. On a pull request, CI also checks the PR's baseline against the base
+branch's and fails when any count grew, so the baseline can only shrink. A member gets an `Ideal result` section,
 with an ablation, once it is in regular use.
+
+## Checks
+
+```sh
+bun test                       # pack and check-pack tests
+bun scripts/check-pack.ts      # manifests, SKILL.md frontmatter, port notes, arc validate
+CHECK_PACK_UPSTREAM=1 CHECK_PACK_UPSTREAM_REPO=<clone of mattpocock/skills> bun scripts/check-pack.ts
+```
+
+The last form also checks that each pin resolves at its commit and is the kind its
+trailing `/` says. `arc` must be on `PATH`.
+
+## License
+
+MIT. See [NOTICE.md](NOTICE.md) for Matt Pocock's copyright and the upstream licence text.
