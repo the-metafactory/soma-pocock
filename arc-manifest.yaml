@@ -1,0 +1,34 @@
+# Install: arc install https://github.com/the-metafactory/soma-pocock
+schema: arc/v1
+name: soma-pocock
+version: 0.1.0
+type: library
+tier: custom
+description: Matt Pocock's engineering skills ported to run on top of Soma.
+license: MIT
+author:
+  name: The MetaFactory
+  github: the-metafactory
+artifacts:
+  - path: skills/implement-spec
+    description: "Implement the result of to-spec and to-tickets in code through worktree-isolated subagents."
+  - path: skills/prototype
+    description: "Build a throwaway prototype to answer a design question about logic or UI."
+  - path: skills/retro
+    description: "Run a retrospective on a coding session and suggest improvements to the agent environment."
+  - path: skills/setup-matt-pocock-skills
+    description: "Configure a repo for the engineering skills: issue tracker, triage labels and domain doc layout."
+  - path: skills/setup-ts-deep-modules
+    description: "Wire dependency-cruiser into a TypeScript repo so each package is a deep module behind entry-point files."
+  - path: skills/teach
+    description: "Teach the user a new skill or concept within a teaching workspace."
+  - path: skills/to-questionnaire
+    description: "Turn a decision you cannot fully answer into a questionnaire for someone else to fill in."
+  - path: skills/to-spec
+    description: "Turn the current conversation into a spec and publish it to the project issue tracker."
+  - path: skills/to-tickets
+    description: "Break a plan or spec into tracer-bullet tickets with blocking edges and publish them to the tracker."
+  - path: skills/wait-what
+    description: "Re-pitch the last message when it did not land."
+  - path: skills/wizard
+    description: "Generate an interactive bash wizard that walks a human through steps only they can perform."

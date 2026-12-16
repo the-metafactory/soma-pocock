@@ -1,0 +1,24 @@
+schema: arc/v1
+name: to-questionnaire
+version: 0.1.0
+type: skill
+tier: custom
+description: "Turn a decision you cannot fully answer into a questionnaire for someone else to fill in."
+license: MIT
+author:
+  name: The MetaFactory
+  github: the-metafactory
+upstream:
+  repo: mattpocock/skills
+  path: skills/productivity/to-questionnaire/
+  commit: 0cf239c83ccd814b53e8d526dd7bef0e9a49aca3
+capabilities:
+  filesystem:
+    read:
+      - "./**"
+    write:
+      - "./**"
+  network: []
+  bash:
+    allowed: true
+  secrets: []

@@ -1,0 +1,26 @@
+schema: arc/v1
+name: to-tickets
+version: 0.1.0
+type: skill
+tier: custom
+description: "Break a plan or spec into tracer-bullet tickets with blocking edges and publish them to the tracker."
+license: MIT
+author:
+  name: The MetaFactory
+  github: the-metafactory
+upstream:
+  repo: mattpocock/skills
+  path: skills/engineering/to-tickets/
+  commit: 0cf239c83ccd814b53e8d526dd7bef0e9a49aca3
+capabilities:
+  filesystem:
+    read:
+      - "./**"
+    write:
+      - "./**"
+  network:
+    - host: api.github.com
+      reason: Read and write issues and pull requests on the project tracker.
+  bash:
+    allowed: true
+  secrets: []

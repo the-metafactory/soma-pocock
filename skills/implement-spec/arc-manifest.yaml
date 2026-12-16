@@ -1,0 +1,26 @@
+schema: arc/v1
+name: implement-spec
+version: 0.1.0
+type: skill
+tier: custom
+description: "Implement the result of to-spec and to-tickets in code through worktree-isolated subagents."
+license: MIT
+author:
+  name: The MetaFactory
+  github: the-metafactory
+upstream:
+  repo: mattpocock/skills
+  path: skills/engineering/implement-spec/
+  commit: 0cf239c83ccd814b53e8d526dd7bef0e9a49aca3
+capabilities:
+  filesystem:
+    read:
+      - "./**"
+    write:
+      - "./**"
+  network:
+    - host: api.github.com
+      reason: Read and write issues and pull requests on the project tracker.
+  bash:
+    allowed: true
+  secrets: []
